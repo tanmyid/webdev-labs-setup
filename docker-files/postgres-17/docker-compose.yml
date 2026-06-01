@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:17.10-alpine3.23
+    container_name: postgres_tanio_container
+    restart: always
+    environment:
+      # Mengubah default user 'postgres' menjadi 'root'
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      # Membuat database default bernama 'root_db'
+      POSTGRES_DB: root_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      # Menyisipkan script SQL untuk membuat user tanio sebagai superuser
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  pg_data:

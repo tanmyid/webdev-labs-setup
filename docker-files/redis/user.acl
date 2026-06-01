@@ -1,0 +1,3 @@
+user default off
+user root on ~* +@all >root
+user tanio on ~* +@all >root
