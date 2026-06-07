@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: mssql_tanio_container
+    restart: always
+    environment:
+      ACCEPT_EULA: "Y"                # Menyetujui lisensi SQL Server
+      MSSQL_SA_PASSWORD: "GedangGoreng123_"  # Password untuk user 'sa' (wajib kuat)
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+
+volumes:
+  mssql_data:
